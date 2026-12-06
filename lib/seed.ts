@@ -11,7 +11,7 @@ import type {
   UsageEvent,
 } from "./types";
 
-export const SEED_VERSION = "2026-12-06.3";
+export const SEED_VERSION = "2026-12-06.4";
 
 const ORG = "org-haeon";
 const DAY: OpeningHours = { start: "08:00", end: "20:00", closedDays: [] };
@@ -345,6 +345,7 @@ export function createSeed(now = new Date()): AppState {
       minutesPerCell: 12,
       walkProvider: "approximate_grid",
       seedVersion: SEED_VERSION,
+      profileEditsRequireApproval: false,
     },
   };
 }

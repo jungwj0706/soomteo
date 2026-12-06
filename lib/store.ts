@@ -28,12 +28,12 @@ export function readState(): AppState {
   return ensure();
 }
 
-export function updateState(mutator: (state: AppState) => void): Promise<AppState> {
+export function updateState<T>(mutator: (state: AppState) => T): Promise<T> {
   const run = queue.then(() => {
     const state = ensure();
-    mutator(state);
+    const value = mutator(state);
     write(state);
-    return state;
+    return value;
   });
   queue = run.then(
     () => undefined,

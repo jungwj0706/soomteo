@@ -229,6 +229,7 @@ export type Policy = {
   minutesPerCell: number;
   walkProvider: "approximate_grid";
   seedVersion: string;
+  profileEditsRequireApproval: boolean;
 };
 
 export type AppState = {
