@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --experimental-strip-types --test lib/**/*.test.ts"
+    "test": "tsx --test lib/engine.test.ts"
   },
   "dependencies": {
     "next": "^15.5.6",
@@ -23,6 +23,7 @@
     "eslint": "^9.36.0",
     "eslint-config-next": "^15.5.6",
     "tailwindcss": "^4.1.13",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.2"
   }
 }

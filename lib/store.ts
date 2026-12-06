@@ -1,0 +1,48 @@
+import "server-only";
+import fs from "fs";
+import path from "path";
+import { createSeed } from "./seed";
+import type { AppState } from "./types";
+
+const filePath = path.join(process.cwd(), ".data", "state.json");
+
+let queue: Promise<unknown> = Promise.resolve();
+
+function ensure(): AppState {
+  if (!fs.existsSync(filePath)) {
+    const state = createSeed(new Date());
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, JSON.stringify(state));
+    return state;
+  }
+  return JSON.parse(fs.readFileSync(filePath, "utf8")) as AppState;
+}
+
+function write(state: AppState) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(state));
+}
+
+export function readState(): AppState {
+  return ensure();
+}
+
+export function updateState(mutator: (state: AppState) => void): Promise<AppState> {
+  const run = queue.then(() => {
+    const state = ensure();
+    mutator(state);
+    write(state);
+    return state;
+  });
+  queue = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
+export function resetState(): AppState {
+  const state = createSeed(new Date());
+  write(state);
+  return state;
+}
