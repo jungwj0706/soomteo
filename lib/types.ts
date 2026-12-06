@@ -228,6 +228,7 @@ export type Policy = {
   areaName: string;
   minutesPerCell: number;
   walkProvider: "approximate_grid";
+  seedVersion: string;
 };
 
 export type AppState = {
