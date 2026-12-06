@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const state = readState();
+  const state = await readState();
   const now = new Date();
   const flag = (key: string) => url.searchParams.get(key) === "1";
   const shelters = listPublicShelters(state, now, {

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const { user } = await operatorOrNull();
   if (!user) return denied();
-  const state = readState();
+  const state = await readState();
   const now = new Date();
   return Response.json({ meta: datasetMeta(state, now), shelters: buildOperations(state, now) });
 }

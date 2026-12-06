@@ -13,6 +13,12 @@ npm run dev
 
 브라우저에서 `http://localhost:3000` 을 엽니다.
 
+`DATABASE_URL`이 없으면 상태는 `.data/state.json`에 저장됩니다.
+
+## 배포
+
+Vercel에 배포합니다. 환경변수 `DATABASE_URL`에 Postgres 연결 문자열을 넣습니다. Supabase면 연결 풀러 주소(포트 6543)를 넣습니다.
+
 ## 시연 역할
 
 화면 상단에서 역할을 바꿉니다. 계정은 데모용이며 비밀번호는 없습니다.

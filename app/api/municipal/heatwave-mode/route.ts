@@ -7,7 +7,7 @@ import { readState, updateState } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!isOperator(user)) return denied();
   const now = new Date();
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     assignee?: string;
     memo?: string;
   };
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!isOperator(user)) return denied();
   const now = new Date();

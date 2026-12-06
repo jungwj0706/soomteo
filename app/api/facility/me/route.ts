@@ -6,7 +6,7 @@ import { readState } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!user || user.role !== "facility_manager") {
     return Response.json({ error: "시설 관리자 계정으로 전환해 주세요." }, { status: 401 });

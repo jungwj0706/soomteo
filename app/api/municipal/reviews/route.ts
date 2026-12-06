@@ -5,7 +5,7 @@ import { readState, updateState } from "@/lib/store";
 
 export async function POST(request: Request) {
   const body = (await request.json()) as { selectedIds: string[]; comment: string; parameters: OptimizeInput };
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!isOperator(user)) return denied();
   const review = await updateState((draft) => {

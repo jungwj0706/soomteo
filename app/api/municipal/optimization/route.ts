@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   const { user } = await operatorOrNull();
   if (!user) return denied();
   const input = (await request.json()) as OptimizeInput;
-  const state = readState();
+  const state = await readState();
   const now = new Date();
   return Response.json({ meta: datasetMeta(state, now), ...runOptimization(state, input, now) });
 }

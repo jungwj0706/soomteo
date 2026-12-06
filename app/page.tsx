@@ -35,8 +35,8 @@ const questions = [
   ["운영을 어떻게 기록하는가", "확정 지급이 아닌, 규칙 버전이 붙은 산정 미리보기만 만듭니다."],
 ];
 
-export default function HomePage() {
-  const state = readState();
+export default async function HomePage() {
+  const state = await readState();
   const now = new Date();
   const clock = referenceClock(now, state.policy);
   const at = clock.at;

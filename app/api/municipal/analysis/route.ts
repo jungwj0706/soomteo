@@ -6,7 +6,7 @@ import { readState, updateState } from "@/lib/store";
 
 export async function POST(request: Request) {
   const input = (await request.json()) as AnalysisInput;
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!isOperator(user)) return denied();
   const result = await updateState((draft) => {

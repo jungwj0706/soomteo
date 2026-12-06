@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const { user } = await adminOrNull();
   if (!user) return Response.json({ error: "기관 관리자 계정으로 전환해 주세요." }, { status: 403 });
-  const state = readState();
+  const state = await readState();
   return Response.json({
     users: state.users.map((item) => ({
       id: item.id,

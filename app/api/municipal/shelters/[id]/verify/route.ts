@@ -5,7 +5,7 @@ import { readState, updateState } from "@/lib/store";
 
 export async function POST(_request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!isOperator(user)) return denied();
   const result = await updateState((draft) => {

@@ -5,7 +5,7 @@ import { readState, updateState } from "@/lib/store";
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
   const input = (await request.json()) as StatusInput;
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!user) return Response.json({ error: "시설 관리자 계정으로 전환해 주세요." }, { status: 401 });
   const result = await updateState((draft) => {

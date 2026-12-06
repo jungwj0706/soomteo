@@ -15,7 +15,7 @@ type Body = {
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
   const input = (await request.json()) as Body;
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   if (!user) return Response.json({ error: "로그인이 필요합니다." }, { status: 401 });
   const result = await updateState((draft) => {

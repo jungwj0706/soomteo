@@ -5,7 +5,7 @@ import { readState } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export default async function WorkLayout({ children }: { children: React.ReactNode }) {
-  const state = readState();
+  const state = await readState();
   const user = findUser(state, await sessionUserId());
   const accounts = state.users.map((item) => ({
     id: item.id,
