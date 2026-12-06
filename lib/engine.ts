@@ -291,6 +291,17 @@ export function evaluateSelection(
     item.reason = pickReason(item.candidate, marginal.weight);
     for (const cellId of marginal.cellIds) sequentialCovered.add(cellId);
   }
+  const selectedGroups = new Set(selected.map((item) => item.candidate.buildingGroup));
+  for (const item of evaluated) {
+    const twinSelected =
+      selectedGroups.has(item.candidate.buildingGroup) &&
+      !selected.some((picked) => picked.candidate.id === item.candidate.id);
+    if (twinSelected && !item.excludedReason) {
+      item.excludedReason = "동일 건물 중복";
+      item.reason = "동일 건물 중복";
+      item.marginalWeight = 0;
+    }
+  }
   for (const item of evaluated) {
     if (item.excludedReason || selected.some((picked) => picked.candidate.id === item.candidate.id)) continue;
     const marginal = newlyCoveredWeight(

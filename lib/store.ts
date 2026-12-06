@@ -42,8 +42,11 @@ export function updateState<T>(mutator: (state: AppState) => T): Promise<T> {
   return run;
 }
 
-export function resetState(): AppState {
-  const state = createSeed(new Date());
-  write(state);
-  return state;
+export function resetState(): Promise<AppState> {
+  return updateState((state) => {
+    const next = createSeed(new Date());
+    for (const key of Object.keys(state)) delete state[key as keyof AppState];
+    Object.assign(state, next);
+    return state;
+  });
 }

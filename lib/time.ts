@@ -65,6 +65,11 @@ export type ReferenceClock = {
 };
 
 // 밤 시간에는 대부분 시설이 닫혀 시연이 끊기므로, 오후 2시를 기준 시각으로 둔다.
+export function seoulStamp(iso: string): string {
+  const clock = seoulClock(new Date(iso));
+  return `${clock.month}/${clock.day} ${String(clock.hour).padStart(2, "0")}:${String(clock.minute).padStart(2, "0")}`;
+}
+
 export function seoulMonthKey(date: Date): string {
   const clock = seoulClock(date);
   return `${clock.year}-${String(clock.month).padStart(2, "0")}`;

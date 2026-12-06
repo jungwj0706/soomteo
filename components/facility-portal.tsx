@@ -15,6 +15,7 @@ import {
   verifiedLabel,
 } from "@/lib/labels";
 import { deriveStatus } from "@/lib/status";
+import { seoulStamp } from "@/lib/time";
 import type { AccessPolicy, AccessibilityKind, CapacityBand, CoolingStatus, OperationState, PauseReason, Shelter, ShelterStatus, StatusEvent } from "@/lib/types";
 
 type Payload = {
@@ -169,7 +170,7 @@ export function FacilityToday() {
         <ul className="mt-2 divide-y divide-line border-y border-line text-[14px]">
           {data.events.slice(0, 5).map((event) => (
             <li key={event.id} className="py-2">
-              <span className="text-muted">{event.createdAt.slice(5, 16).replace("T", " ")}</span> · {event.reason}
+              <span className="text-muted">{seoulStamp(event.createdAt)}</span> · {event.reason}
             </li>
           ))}
         </ul>
@@ -289,7 +290,7 @@ export function FacilityRecords() {
       <ul className="mt-2 divide-y divide-line border-y border-line text-[14px]">
         {data.events.map((event) => (
           <li key={event.id} className="py-2">
-            {event.createdAt.slice(0, 16).replace("T", " ")} · {event.reason} · {event.actorRole === "facility_manager" ? "시설 관리자" : "지자체"}
+            {seoulStamp(event.createdAt)} · {event.reason} · {event.actorRole === "facility_manager" ? "시설 관리자" : "지자체"}
           </li>
         ))}
       </ul>

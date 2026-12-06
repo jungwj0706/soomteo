@@ -99,7 +99,7 @@ export function SchematicMap({
                 stroke={cell.covered ? "#9dcec4" : "#c9842a"}
                 strokeDasharray={cell.covered ? undefined : "4 3"}
               />
-              <text x={px(cell.x)} y={py(cell.y) + 4} textAnchor="middle" fontSize="11" fill="#123047">
+              <text x={px(cell.x) - 28} y={py(cell.y) - 16} fontSize="11" fill="#123047">
                 {cell.weight}
               </text>
             </g>

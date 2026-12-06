@@ -167,7 +167,9 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
               {shelters.length}곳 · {payload?.meta.originLabel}
             </div>
             <ul className="max-h-[640px] divide-y divide-line overflow-auto">
-              {shelters.length === 0 ? (
+              {!payload ? (
+                <li className="px-4 py-8 text-[15px] text-muted">시설 목록을 불러오는 중입니다.</li>
+              ) : shelters.length === 0 ? (
                 <li className="px-4 py-8 text-[15px] text-ink-soft">
                   조건에 맞는 시설이 없습니다. 동네를 바꾸거나 이용 가능 필터를 해제해 보세요. 공식 쉼터 안내는 지자체 안내를 따릅니다.
                 </li>
