@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/wordmark";
+import { coverageSnapshot } from "@/lib/present";
+import { readState } from "@/lib/store";
+import { deriveStatus } from "@/lib/status";
+import { isOpenAt, referenceClock } from "@/lib/time";
+
+export const dynamic = "force-dynamic";
 
 const entries = [
   {
@@ -30,6 +36,20 @@ const questions = [
 ];
 
 export default function HomePage() {
+  const state = readState();
+  const now = new Date();
+  const clock = referenceClock(now, state.policy);
+  const at = clock.at;
+  const available = state.shelters.filter((shelter) => {
+    const status = state.statuses.find((item) => item.shelterId === shelter.id);
+    if (!status) return false;
+    return deriveStatus(status, at, state.policy.freshnessMinutes) === "available" && isOpenAt(shelter.openingHours, at);
+  }).length;
+  const needsCheck = state.statuses.filter(
+    (status) => deriveStatus(status, at, state.policy.freshnessMinutes) === "needs_check",
+  ).length;
+  const coverage = Math.round(coverageSnapshot(state, now, 10).ratio * 1000) / 10;
+
   return (
     <div className="min-h-screen">
       <div className="border-b border-[#eadfc4] bg-[#fbf6ea] text-[13px] text-[#6d5a32]">
@@ -59,22 +79,31 @@ export default function HomePage() {
           숨터는 무더위쉼터 지도를 새로 그리는 서비스가 아닙니다. 시설이 지금 열려 있는지 확인하고,
           취약인구가 걸어갈 수 있는 범위를 계산하고, 부족한 곳에 어떤 시설을 더하면 나은지 비교합니다.
         </p>
-        <div className="mt-10 border-t border-line">
+        <dl className="mt-6 flex flex-wrap gap-2 text-[13px]">
+          {[
+            ["이용 가능", `${available}곳`],
+            ["확인 필요", `${needsCheck}곳`],
+            ["10분 접근", `${coverage}%`],
+          ].map(([label, value]) => (
+            <div key={label} className="panel flex items-baseline gap-2 rounded-full px-3 py-1.5 shadow-none">
+              <dt className="text-muted">{label}</dt>
+              <dd className="num font-semibold">{value}</dd>
+            </div>
+          ))}
+          <div className="self-center text-muted">{clock.label} · 시연용 가상 데이터</div>
+        </dl>
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
           {entries.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="grid gap-1 border-b border-line py-5 sm:grid-cols-[140px_180px_1fr] sm:items-baseline sm:gap-6"
-            >
-              <span className="text-[13px] text-muted">{item.who}</span>
-              <span className="text-[18px] font-semibold">{item.title}</span>
-              <span className="text-[15px] text-ink-soft">{item.text}</span>
+            <Link key={item.href} href={item.href} className="panel block p-5 hover:border-[#c5d5d2]">
+              <span className="text-[12px] font-semibold text-accent">{item.who}</span>
+              <span className="mt-2 block text-[18px] font-semibold">{item.title}</span>
+              <span className="mt-2 block text-[14px] leading-relaxed text-ink-soft">{item.text}</span>
             </Link>
           ))}
         </div>
-        <section className="mt-14 grid gap-8 sm:grid-cols-[200px_1fr]">
+        <section className="panel mt-8 grid gap-6 p-5 sm:grid-cols-[180px_1fr] sm:p-6">
           <h2 className="text-[15px] font-semibold">이 시제품이 계산하는 것</h2>
-          <dl className="divide-y divide-line border-y border-line">
+          <dl className="divide-y divide-line">
             {questions.map(([title, text]) => (
               <div key={title} className="grid gap-1 py-4 sm:grid-cols-[200px_1fr] sm:gap-8">
                 <dt className="font-medium">{title}</dt>

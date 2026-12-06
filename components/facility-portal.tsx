@@ -126,6 +126,7 @@ export function FacilityToday() {
       <div className="mt-4">
         <StatusMark kind={kind} />
       </div>
+      <div className="panel mt-5 p-4 sm:p-5">
       <Choice label="운영" value={form.operation} options={operations.map((value) => ({ value, label: OPERATION_LABEL[value] }))} onChange={(operation) => setForm({ ...form, operation })} />
       <Choice label="냉방" value={form.cooling} options={coolings.map((value) => ({ value, label: COOLING_LABEL[value] }))} onChange={(cooling) => setForm({ ...form, cooling })} />
       <Choice label="공간 여유" value={form.capacity} options={capacities.map((value) => ({ value, label: CAPACITY_LABEL[value] }))} onChange={(capacity) => setForm({ ...form, capacity })} />
@@ -133,7 +134,7 @@ export function FacilityToday() {
         <label className="mt-4 block text-[14px]">
           중단 사유
           <select
-            className="mt-1 h-11 w-full rounded-md border border-line bg-white px-3"
+            className="ctrl mt-1 w-full"
             value={form.pauseReason ?? "other"}
             onChange={(event) => setForm({ ...form, pauseReason: event.target.value as PauseReason })}
           >
@@ -147,7 +148,7 @@ export function FacilityToday() {
         운영 종료 예정
         <input
           type="time"
-          className="mt-1 h-11 w-full rounded-md border border-line bg-white px-3"
+          className="ctrl mt-1 w-full"
           value={form.closePlanned ?? ""}
           onChange={(event) => setForm({ ...form, closePlanned: event.target.value })}
         />
@@ -155,16 +156,17 @@ export function FacilityToday() {
       <label className="mt-4 block text-[14px]">
         메모 (선택)
         <textarea
-          className="mt-1 w-full rounded-md border border-line bg-white px-3 py-2"
+          className="ctrl mt-1 w-full"
           rows={2}
           value={form.note}
           onChange={(event) => setForm({ ...form, note: event.target.value })}
         />
       </label>
-      <button type="button" disabled={saving} onClick={() => void save()} className="mt-5 h-12 w-full rounded-md bg-ink font-semibold text-white">
+      <button type="button" disabled={saving} onClick={() => void save()} className="ctrl ctrl-lg ctrl-solid mt-5 w-full">
         {saving ? "저장 중" : "상태 저장"}
       </button>
       {message ? <p className="mt-3 text-[14px]">{message}</p> : null}
+      </div>
       <section className="mt-8">
         <h2 className="text-[15px] font-semibold">최근 변경</h2>
         <ul className="mt-2 divide-y divide-line border-y border-line text-[14px]">
@@ -238,7 +240,7 @@ export function FacilityInfo() {
       </div>
       <label className="mt-4 block text-[14px]">
         접근성
-        <select className="mt-1 h-11 w-full rounded-md border border-line bg-white px-3" value={form.accessibility} onChange={(event) => setForm({ ...form, accessibility: event.target.value as AccessibilityKind })}>
+        <select className="ctrl mt-1 w-full" value={form.accessibility} onChange={(event) => setForm({ ...form, accessibility: event.target.value as AccessibilityKind })}>
           {(Object.keys(ACCESS_LABEL) as AccessibilityKind[]).map((key) => (
             <option key={key} value={key}>{ACCESS_LABEL[key]}</option>
           ))}
@@ -246,7 +248,7 @@ export function FacilityInfo() {
       </label>
       <label className="mt-4 block text-[14px]">
         이용 조건
-        <select className="mt-1 h-11 w-full rounded-md border border-line bg-white px-3" value={form.accessPolicy} onChange={(event) => setForm({ ...form, accessPolicy: event.target.value as AccessPolicy })}>
+        <select className="ctrl mt-1 w-full" value={form.accessPolicy} onChange={(event) => setForm({ ...form, accessPolicy: event.target.value as AccessPolicy })}>
           {(Object.keys(POLICY_LABEL) as AccessPolicy[]).map((key) => (
             <option key={key} value={key}>{POLICY_LABEL[key]}</option>
           ))}
@@ -256,9 +258,9 @@ export function FacilityInfo() {
       <Field label="전화" value={form.phone} onChange={(phone) => setForm({ ...form, phone })} />
       <label className="mt-4 block text-[14px]">
         내부 메모 (주민에게 보이지 않음)
-        <textarea className="mt-1 w-full rounded-md border border-line bg-white px-3 py-2" rows={3} value={form.internalNote} onChange={(event) => setForm({ ...form, internalNote: event.target.value })} />
+        <textarea className="ctrl mt-1 w-full" rows={3} value={form.internalNote} onChange={(event) => setForm({ ...form, internalNote: event.target.value })} />
       </label>
-      <button type="button" onClick={() => void save()} className="mt-5 h-12 w-full rounded-md bg-ink font-semibold text-white">정보 저장</button>
+      <button type="button" onClick={() => void save()} className="ctrl ctrl-lg ctrl-solid mt-5 w-full">정보 저장</button>
       {message ? <p className="mt-3 text-[14px]">{message}</p> : null}
     </FacilityFrame>
   );
@@ -274,7 +276,7 @@ export function FacilityRecords() {
       <h1 className="text-[26px] font-semibold tracking-tight">운영 기록</h1>
       <p className="mt-1 text-[13px] text-muted">{data.meta.originLabel} · 산정 미리보기이며 확정 지급액이 아닙니다.</p>
       {score ? (
-        <dl className="mt-4 grid grid-cols-2 gap-px border border-line bg-line text-[14px] sm:grid-cols-3">
+        <dl className="panel mt-4 grid grid-cols-2 gap-px overflow-hidden bg-line text-[14px] sm:grid-cols-3">
           <Stat label="지원점수" value={String(score.score)} />
           <Stat label="예시 금액" value={`${score.amountEstimate.toLocaleString("ko-KR")}원`} />
           <Stat label="규칙" value={score.ruleVersion} />
@@ -309,7 +311,7 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
             type="button"
             aria-pressed={value === option.value}
             onClick={() => onChange(option.value)}
-            className={`min-h-12 rounded-md border px-2 text-[14px] ${value === option.value ? "border-ink bg-ink text-white" : "border-line bg-white"}`}
+            className="ctrl ctrl-lg w-full"
           >
             {option.label}
           </button>
@@ -323,7 +325,7 @@ function Field({ label, value, onChange, type = "text" }: { label: string; value
   return (
     <label className="mt-4 block text-[14px]">
       {label}
-      <input type={type} className="mt-1 h-11 w-full rounded-md border border-line bg-white px-3" value={value} onChange={(event) => onChange(event.target.value)} />
+      <input type={type} className="ctrl mt-1 w-full" value={value} onChange={(event) => onChange(event.target.value)} />
     </label>
   );
 }
@@ -339,7 +341,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function Notice({ text }: { text: string }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-5">
+    <div className="panel p-5">
       <p>{text}</p>
       <p className="mt-2 text-[14px] text-muted">상단의 시연 계정에서 김서연 또는 박도윤을 선택하세요.</p>
     </div>

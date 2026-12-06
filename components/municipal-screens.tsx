@@ -69,7 +69,7 @@ export function OverviewScreen() {
   const max = Math.max(...data.days.map((day) => day.count), 1);
   return (
     <Frame title="통합 현황" meta={data.meta}>
-      <div className="mt-4 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-3 xl:grid-cols-6">
+      <div className="panel mt-4 grid grid-cols-2 gap-px overflow-hidden bg-line md:grid-cols-3 xl:grid-cols-6">
         {data.kpis.map((kpi) => (
           <div key={kpi.label} className="bg-white px-3 py-3">
             <div className="text-[12px] text-muted">{kpi.label}</div>
@@ -79,14 +79,14 @@ export function OverviewScreen() {
         ))}
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.4fr_0.7fr]">
-        <section className="rounded-xl border border-line bg-white p-3">
+        <section className="panel p-3 sm:p-4">
           <h2 className="mb-2 text-[14px] font-semibold">시설과 10분 접근</h2>
           <SchematicMap pins={data.pins} cells={data.cells} />
           <p className="mt-2 text-[12px] text-muted">
             격자 숫자는 시연용 취약인구 가중치입니다. 색이 진할수록 가중치가 크고, 주황 점선은 10분 안에 이용 가능 시설이 없는 격자입니다. 커버 {data.coveredWeight.toLocaleString("ko-KR")} / {data.totalWeight.toLocaleString("ko-KR")}
           </p>
         </section>
-        <aside className="rounded-xl border border-line bg-white p-4">
+        <aside className="panel p-4">
           <h2 className="text-[14px] font-semibold">확인이 필요한 시설</h2>
           <ul className="mt-3 divide-y divide-line text-[14px]">
             {data.alerts.map((item) => (
@@ -99,7 +99,7 @@ export function OverviewScreen() {
         </aside>
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <table className="w-full border border-line bg-white text-[14px]">
+        <table className="panel w-full text-[14px]">
           <thead className="text-left text-[12px] text-muted">
             <tr>
               <th className="px-3 py-2 font-medium">동네</th>
@@ -121,7 +121,7 @@ export function OverviewScreen() {
             ))}
           </tbody>
         </table>
-        <section className="border border-line bg-white p-4">
+        <section className="panel p-4">
           <h2 className="text-[14px] font-semibold">최근 7일 상태 기록</h2>
           <div className="mt-4 flex h-28 items-end gap-2">
             {data.days.map((day) => (
@@ -169,7 +169,7 @@ export function OperationsScreen() {
     <Frame title="시설 운영" meta={data.meta}>
       <p className="mt-2 max-w-3xl text-[14px] text-ink-soft">내부 메모는 주민 화면에 나가지 않습니다. 현장 확인은 확인 시각과 출처만 갱신하고, 운영·냉방 값을 바꾸지 않습니다.</p>
       {message ? <p className="mt-2 text-[14px]">{message}</p> : null}
-      <div className="mt-4 overflow-x-auto border border-line bg-white">
+      <div className="panel mt-4 overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-[14px]">
           <thead className="text-[12px] text-muted">
             <tr>
@@ -249,10 +249,10 @@ export function AnalysisScreen() {
   return (
     <Frame title="접근성 분석" meta={data?.meta}>
       <div className="mt-4 grid gap-4 xl:grid-cols-[220px_1fr_260px]">
-        <form className="space-y-4 border border-line bg-white p-4 text-[14px]" onSubmit={(event) => event.preventDefault()}>
+        <form className="panel space-y-4 p-4 text-[14px]" onSubmit={(event) => event.preventDefault()}>
           <label className="block">
             동네
-            <select className="mt-1 h-10 w-full border border-line px-2" value={regionId} onChange={(event) => setRegionId(event.target.value)}>
+            <select className="ctrl mt-1 w-full" value={regionId} onChange={(event) => setRegionId(event.target.value)}>
               <option value="all">생활권 전체</option>
               <option value="r-seo">서림동</option>
               <option value="r-jung">중앙동</option>
@@ -263,7 +263,7 @@ export function AnalysisScreen() {
             <div>접근 기준</div>
             <div className="mt-1 grid grid-cols-2 gap-2">
               {[10, 15].map((value) => (
-                <button key={value} type="button" aria-pressed={minutes === value} className={`h-10 border ${minutes === value ? "border-ink bg-ink text-white" : "border-line"}`} onClick={() => setMinutes(value)}>
+                <button key={value} type="button" aria-pressed={minutes === value} className="ctrl w-full" onClick={() => setMinutes(value)}>
                   {value}분
                 </button>
               ))}
@@ -276,7 +276,7 @@ export function AnalysisScreen() {
         <div>
           {data ? <SchematicMap pins={data.shelters} cells={data.cells} selectedId={cell?.nearestId} onSelectCell={setCellId} /> : <p className="text-muted">계산 중</p>}
         </div>
-        <aside className="border border-line bg-white p-4">
+        <aside className="panel p-4">
           <div className="text-[13px] text-muted">취약인구 접근 비율</div>
           <div className="num text-[36px] font-semibold">{data?.percent ?? "–"}</div>
           <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">{data?.statement}</p>
@@ -301,7 +301,7 @@ export function AnalysisScreen() {
           )}
         </aside>
       </div>
-      <section className="mt-4 border border-line bg-white">
+      <section className="panel mt-4 overflow-hidden">
         <h2 className="px-4 py-3 text-[14px] font-semibold">접근 공백이 큰 격자</h2>
         <table className="w-full text-left text-[14px]">
           <tbody>

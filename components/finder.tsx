@@ -90,7 +90,7 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
             {payload?.meta.scenario ? " · 현재 시각이 운영시간 밖이라 오후 2시 기준으로 봅니다" : ""}
           </p>
         </div>
-        <div className="flex rounded-md border border-line bg-white p-0.5 text-[13px]">
+        <div className="seg panel flex gap-1 rounded-full p-1 text-[13px] shadow-none">
           {(
             [
               ["split", "지도+목록"],
@@ -102,7 +102,7 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
               key={key}
               type="button"
               aria-pressed={view === key}
-              className={`rounded px-3 py-1.5 ${view === key ? "bg-ink text-white" : "text-ink-soft"}`}
+              className="ctrl ctrl-sm rounded-full border-transparent bg-transparent"
               onClick={() => setView(key)}
             >
               {label}
@@ -116,12 +116,12 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="시설명, 주소, 동네"
-          className="h-11 w-full rounded-md border border-line bg-white px-3 sm:w-64"
+          className="ctrl w-full sm:w-64"
         />
         <select
           value={region}
           onChange={(event) => setRegion(event.target.value)}
-          className="h-11 rounded-md border border-line bg-white px-3"
+          className="ctrl"
           aria-label="동네"
         >
           <option value="all">동네 전체</option>
@@ -137,7 +137,7 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
             type="button"
             aria-pressed={flags[key]}
             onClick={() => toggle(key)}
-            className={`h-11 rounded-md border px-3 ${flags[key] ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
+            className="ctrl"
           >
             {label}
           </button>
@@ -162,7 +162,7 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
           />
         ) : null}
         {view !== "map" ? (
-          <div className="overflow-hidden rounded-xl border border-line bg-white">
+          <div className="panel overflow-hidden">
             <div className="border-b border-line px-4 py-2 text-[13px] text-muted">
               {shelters.length}곳 · {payload?.meta.originLabel}
             </div>
@@ -204,7 +204,7 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
       </div>
 
       {selected ? (
-        <article className="mt-4 rounded-xl border border-line bg-white p-4 sm:p-5">
+        <article className="panel mt-4 p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-[22px] font-semibold">{selected.name}</h2>
@@ -231,7 +231,7 @@ export function Finder({ initialShelterId }: { initialShelterId?: string }) {
           {!selected.point ? <p className="mt-2 text-[14px] text-warn">좌표가 없어 경로 계산 불가입니다.</p> : null}
           <div className="mt-4 flex flex-wrap gap-3 text-[14px]">
             <a
-              className="inline-flex h-11 items-center rounded-md bg-accent px-4 font-semibold text-white"
+              className="ctrl ctrl-accent"
               href={`https://map.kakao.com/link/search/${encodeURIComponent(selected.address)}`}
               target="_blank"
               rel="noreferrer"

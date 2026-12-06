@@ -66,7 +66,11 @@ export function Chrome({
             {links.map(([href, label]) => {
               const active = pathname === href || (href !== "/guide" && pathname.startsWith(href));
               return (
-                <Link key={href} href={href} className={active ? "font-semibold text-ink" : "text-ink-soft"}>
+                <Link
+                  key={href}
+                  href={href}
+                  className={`rounded-md px-2.5 py-1.5 ${active ? "bg-[#e6eeef] font-semibold text-ink" : "text-ink-soft hover:bg-[#f3f6f6] hover:text-ink"}`}
+                >
                   {label}
                 </Link>
               );
@@ -75,7 +79,7 @@ export function Chrome({
           <label className="ml-auto flex items-center gap-2 text-[13px] text-muted">
             시연 계정
             <select
-              className="rounded-md border border-line bg-white px-2 py-1.5 text-[14px] text-ink"
+              className="ctrl"
               value={user?.id ?? ""}
               disabled={pending}
               onChange={(event) => switchAccount(event.target.value)}

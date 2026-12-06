@@ -78,7 +78,7 @@ export default function ShelterPage() {
       {shelter.publicNote ? <p className="mt-4 text-ink-soft">{shelter.publicNote}</p> : null}
       {!shelter.point ? <p className="mt-3 text-warn">좌표가 확인되지 않아 경로 계산 불가입니다.</p> : null}
       <a
-        className="mt-6 inline-flex h-12 items-center rounded-md bg-accent px-4 font-semibold text-white"
+        className="ctrl ctrl-accent ctrl-lg mt-6"
         href={`https://map.kakao.com/link/search/${encodeURIComponent(shelter.address)}`}
         target="_blank"
         rel="noreferrer"

@@ -72,7 +72,7 @@ export function SchematicMap({
   const maxWeight = Math.max(...cells.map((cell) => cell.weight), 1);
   return (
     <div>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-auto w-full rounded-xl border border-line bg-[#eef3f1]">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-auto w-full rounded-[14px] border border-[#e3e9ec] bg-[#f7faf8]">
         <text x="24" y="22" fill="#5c6b76" fontSize="12">
           서림동
         </text>

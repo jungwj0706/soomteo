@@ -153,15 +153,15 @@ export function OptimizerScreen() {
       <div className="mt-4 flex flex-wrap items-end gap-3 text-[14px]">
         <label>
           최대 시설 수
-          <input type="number" min={1} max={8} className="mt-1 block h-10 w-24 border border-line px-2" value={controls.maxSites} onChange={(event) => changeControls({ maxSites: Number(event.target.value) })} />
+          <input type="number" min={1} max={8} className="ctrl mt-1 w-24" value={controls.maxSites} onChange={(event) => changeControls({ maxSites: Number(event.target.value) })} />
         </label>
         <label>
           예산 한도 (비우면 제한 없음)
-          <input className="mt-1 block h-10 w-40 border border-line px-2" value={controls.budget} onChange={(event) => changeControls({ budget: event.target.value })} />
+          <input className="ctrl mt-1 w-40" value={controls.budget} onChange={(event) => changeControls({ budget: event.target.value })} />
         </label>
         <label>
           보행 기준
-          <select className="mt-1 block h-10 border border-line px-2" value={controls.maxMinutes} onChange={(event) => changeControls({ maxMinutes: Number(event.target.value) })}>
+          <select className="ctrl mt-1" value={controls.maxMinutes} onChange={(event) => changeControls({ maxMinutes: Number(event.target.value) })}>
             <option value={10}>10분</option>
             <option value={15}>15분</option>
           </select>
@@ -173,7 +173,7 @@ export function OptimizerScreen() {
       </div>
       {result ? (
         <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_320px]">
-          <div className="border border-line bg-white">
+          <div className="panel overflow-hidden">
             <div className="grid grid-cols-[28px_1fr_90px_90px] px-3 py-2 text-[12px] text-muted">
               <span></span><span>후보</span><span>신규 커버</span><span>비용</span>
             </div>
@@ -191,7 +191,7 @@ export function OptimizerScreen() {
               </label>
             ))}
           </div>
-          <aside className="border border-line bg-white p-4">
+          <aside className="panel p-4">
             <div className="text-[13px] text-muted">선택 전 → 후</div>
             <div className="num mt-1 text-[28px] font-semibold">{result.beforePercent} → {result.afterPercent}</div>
             <dl className="mt-3 space-y-1 text-[14px]">
@@ -202,8 +202,8 @@ export function OptimizerScreen() {
               <div className="flex justify-between"><dt>비용 합</dt><dd className="num">{result.spent.toLocaleString("ko-KR")}</dd></div>
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-muted">{result.note} 알고리즘 {result.algorithmVersion}. 근사 보행시간.</p>
-            <textarea className="mt-3 w-full border border-line px-2 py-2 text-[14px]" rows={3} placeholder="검토 의견" value={comment} onChange={(event) => setComment(event.target.value)} />
-            <button type="button" className="mt-2 h-10 w-full bg-ink text-[14px] font-semibold text-white" onClick={() => void save()}>검토안으로 저장</button>
+            <textarea className="ctrl mt-3 w-full" rows={3} placeholder="검토 의견" value={comment} onChange={(event) => setComment(event.target.value)} />
+            <button type="button" className="ctrl ctrl-solid mt-3 w-full" onClick={() => void save()}>검토안으로 저장</button>
             {saved ? <p className="mt-2 text-[13px]">{saved}</p> : null}
           </aside>
         </div>
@@ -227,7 +227,7 @@ export function OptimizerScreen() {
         </div>
       ) : null}
       {result && result.reviews.length > 0 ? (
-        <section className="mt-4 border border-line bg-white">
+        <section className="panel mt-4 overflow-hidden">
           <h2 className="px-4 py-3 text-[14px] font-semibold">저장된 검토안</h2>
           <ul className="divide-y divide-line text-[14px]">
             {result.reviews.map((review) => (
@@ -281,7 +281,7 @@ export function SettlementScreen() {
       <h1 className="mt-1 text-[24px] font-semibold tracking-tight">지원 산정 미리보기</h1>
       <p className="mt-2 max-w-3xl text-[14px] text-ink-soft">확정 지급액이 아닙니다. {data.rule?.parametersNote} 규칙 {data.rule?.version}, 예시 단가 {data.rule?.unitPriceKrw.toLocaleString("ko-KR")}원.</p>
       <a className="mt-3 inline-block text-[14px] font-medium text-accent" href="/api/municipal/reports/settlements">CSV 내려받기</a>
-      <div className="mt-4 overflow-x-auto border border-line bg-white">
+      <div className="panel mt-4 overflow-x-auto">
         <table className="w-full min-w-[860px] text-left text-[14px]">
           <thead className="text-[12px] text-muted">
             <tr>
@@ -364,13 +364,13 @@ export function HeatwaveScreen() {
       <p className="text-[12px] text-muted">{data.meta.originLabel} · {data.meta.referenceLabel}</p>
       <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[24px] font-semibold tracking-tight">폭염 대응</h1>
-        <button type="button" className="h-10 bg-ink px-4 text-[14px] font-semibold text-white" onClick={() => void send({ active: !data.active })}>
+        <button type="button" className="ctrl ctrl-solid" onClick={() => void send({ active: !data.active })}>
           {data.active ? "폭염 모드 종료" : "폭염 모드 시작"}
         </button>
       </div>
       <p className="mt-2 max-w-3xl text-[14px] text-ink-soft">{data.note} {data.active && data.startedAt ? `시작 ${seoulStamp(data.startedAt)}` : data.endedAt ? `종료 ${seoulStamp(data.endedAt)} · 이력은 남습니다.` : "지금은 평시입니다."}</p>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <section className="border border-line bg-white">
+        <section className="panel overflow-hidden">
           <h2 className="px-4 py-3 text-[14px] font-semibold">상태 확인 요청 · 미응답 {pending.length}</h2>
           <ul className="divide-y divide-line text-[14px]">
             {data.checks.map((check) => (
@@ -381,15 +381,15 @@ export function HeatwaveScreen() {
                 </div>
                 <div className="text-[12px] text-muted">{check.verifiedText}</div>
                 <div className="mt-2 flex gap-2">
-                  <input className="h-9 flex-1 border border-line px-2 text-[13px]" placeholder="확인 메모" value={memo[check.shelterId] ?? check.memo} onChange={(event) => setMemo({ ...memo, [check.shelterId]: event.target.value })} />
-                  <button type="button" className="h-9 border border-line px-3 text-[13px]" onClick={() => void send({ shelterId: check.shelterId, assignee: "당직", memo: memo[check.shelterId] ?? check.memo })}>확인</button>
+                  <input className="ctrl h-9 min-w-0 flex-1" placeholder="확인 메모" value={memo[check.shelterId] ?? check.memo} onChange={(event) => setMemo({ ...memo, [check.shelterId]: event.target.value })} />
+                  <button type="button" className="ctrl h-9" onClick={() => void send({ shelterId: check.shelterId, assignee: "당직", memo: memo[check.shelterId] ?? check.memo })}>확인</button>
                 </div>
               </li>
             ))}
           </ul>
         </section>
         <div className="space-y-4">
-          <section className="border border-line bg-white p-4">
+          <section className="panel p-4">
             <h2 className="text-[14px] font-semibold">이용이 어려운 시설의 대체</h2>
             <ul className="mt-2 divide-y divide-line text-[14px]">
               {data.alternatives.map((item) => (
@@ -397,7 +397,7 @@ export function HeatwaveScreen() {
               ))}
             </ul>
           </section>
-          <section className="border border-line bg-white p-4">
+          <section className="panel p-4">
             <h2 className="text-[14px] font-semibold">10분 접근 공백</h2>
             <ul className="mt-2 text-[14px]">
               {data.gaps.map((gap) => (
@@ -432,7 +432,7 @@ export function ReportsScreen() {
         <a className="font-medium text-accent" href="/api/municipal/reports/settlements">정산 미리보기 CSV</a>
         <button type="button" className="font-medium text-ink" onClick={() => window.print()}>인쇄 / PDF 저장</button>
       </div>
-      <article className="mt-4 max-w-3xl bg-white p-6">
+      <article className="panel mt-4 max-w-3xl p-6">
         <p className="text-[12px] text-muted">{data.meta.originLabel} · 예시 생활권 {data.meta.areaName}</p>
         <h1 className="mt-2 text-[28px] font-semibold">운영 요약</h1>
         <p className="mt-2 text-[14px] text-ink-soft">{data.meta.referenceLabel}. 아래 수치는 시연용 가상 데이터로 계산한 값이며 실제 행정 실적이 아닙니다.</p>
@@ -507,19 +507,19 @@ export function AdminScreen() {
       <h1 className="text-[24px] font-semibold tracking-tight">관리</h1>
       <p className="mt-2 text-[14px] text-ink-soft">데이터 버전 {data.policy.seedVersion}. 계정 비밀번호는 없고, 시연 전환만 됩니다.</p>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <section className="border border-line bg-white p-4 text-[14px]">
+        <section className="panel p-4 text-[14px]">
           <h2 className="font-semibold">운영 기준</h2>
           <label className="mt-3 block">
             상태 신선도 (분)
-            <input type="number" className="mt-1 h-10 w-28 border border-line px-2" value={freshness} onChange={(event) => setFreshness(Number(event.target.value))} />
+            <input type="number" className="ctrl mt-1 w-28" value={freshness} onChange={(event) => setFreshness(Number(event.target.value))} />
           </label>
           <label className="mt-3 flex gap-2"><input type="checkbox" checked={live} onChange={(event) => setLive(event.target.checked)} />낮 시간에는 현재 시각으로 운영시간을 판단</label>
           <label className="mt-2 flex gap-2"><input type="checkbox" checked={approval} onChange={(event) => setApproval(event.target.checked)} />시설 정보 수정은 기관 관리자만</label>
-          <button type="button" className="mt-4 h-10 bg-ink px-4 font-semibold text-white" onClick={() => void savePolicy()}>기준 저장</button>
-          <button type="button" className="ml-2 h-10 border border-line px-4" onClick={() => void reset()}>시연 데이터 복원</button>
+          <button type="button" className="ctrl ctrl-solid mt-4" onClick={() => void savePolicy()}>기준 저장</button>
+          <button type="button" className="ctrl ml-2" onClick={() => void reset()}>시연 데이터 복원</button>
           {message ? <p className="mt-3">{message}</p> : null}
         </section>
-        <section className="border border-line bg-white p-4 text-[14px]">
+        <section className="panel p-4 text-[14px]">
           <h2 className="font-semibold">데이터 출처</h2>
           <ul className="mt-3 space-y-2">
             {data.sources.map((source) => (
@@ -534,7 +534,7 @@ export function AdminScreen() {
           </ul>
         </section>
       </div>
-      <section className="mt-4 border border-line bg-white">
+      <section className="panel mt-4 overflow-hidden">
         <h2 className="px-4 py-3 text-[14px] font-semibold">감사 로그</h2>
         <ul className="divide-y divide-line text-[14px]">
           {data.logs.map((log) => (
