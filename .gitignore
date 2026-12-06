@@ -1,0 +1,9 @@
+soomteo-development-plan.md
+node_modules
+.next
+.data
+.env
+.env.local
+*.log
+.DS_Store
+tsconfig.tsbuildinfo

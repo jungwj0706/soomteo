@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-ink: #123047;
+  --color-ink-soft: #2a4558;
+  --color-paper: #f4f6f7;
+  --color-line: #d7dee3;
+  --color-muted: #5c6b76;
+  --color-faint: #7b8794;
+  --color-accent: #0f6e62;
+  --color-accent-bright: #27b5a0;
+  --color-accent-soft: #e7f4f1;
+  --color-warn: #8a5a10;
+  --color-warn-soft: #fbf4e4;
+  --color-danger: #9f3d3a;
+  --color-danger-soft: #fbeceb;
+  --color-navy: #123047;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--color-paper);
+}
+
+::selection {
+  background: #d5efe9;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}
